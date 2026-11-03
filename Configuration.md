@@ -23,6 +23,48 @@ theme: terminal
 | `colors` | | Change single colours of the active theme, see [Themes](Themes). |
 | `keys` | | Rebind keys, see [Keys](Keys#custom-keys). |
 
+## Full example
+
+Every option in use. All of them are optional; leave out what you do not need.
+
+```yaml
+# Folders to scan for compose files.
+roots:
+  - /srv/stacks
+  - ~/projects
+
+# No depth limit.
+max_depth: 0
+
+# Editor for e and E.
+editor: nvim
+
+# Scroll and click with the mouse.
+mouse: true
+
+# Use one of the themes defined below.
+theme: homelab
+
+themes:
+  homelab:
+    base: onedark
+    focus: "#ff9e64"
+    select_bg: "#3b3052"
+  plain:
+    base: terminal
+    border: "8"
+
+# Applied on top of whichever theme is active.
+colors:
+  red: "#ff5555"
+
+keys:
+  recreate: F          # force recreate on F instead of R
+  quit: [q, ctrl+d]    # two keys for quit
+  folder_shell: o      # shell in folder on o instead of X
+  refresh: []          # no refresh key
+```
+
 ## Editor
 
 The editor can include arguments. Graphical editors need a flag that waits
@@ -54,3 +96,87 @@ Flags override the config:
 | `-config FILE` | Use a different config file. |
 | `-cd-file FILE` | Where `Q` writes the selected folder, see [Shell integration](Shell-integration). |
 | `-version` | Print the version and exit. |
+
+## Default config file
+
+This is the file lazycompose writes on first run. To get it again, for
+example after an upgrade added new options, delete your config and start
+lazycompose once.
+
+```yaml
+# lazycompose config
+#
+# This file was created on first run. Delete it to get the defaults back.
+# Command line flags (-root, -max-depth, -theme) override these values.
+
+# Folders to scan for compose files. Every folder below a root that has a
+# compose.yaml, compose.yml, docker-compose.yaml or docker-compose.yml is
+# shown as one environment. "~" is your home folder; keep it in quotes.
+roots:
+  - "~"
+#  - /srv/stacks
+
+# How many folders deep to look under each root. 0 means no limit.
+# Hidden folders, node_modules, vendor, testdata and the Go module cache are
+# always skipped, and folders inside an environment are not scanned.
+max_depth: 0
+
+# Editor for the e key. It can include arguments; graphical editors need a
+# flag that waits until the file is closed, like "code --wait".
+# Set it to "" to use $VISUAL, then $EDITOR, then nvim or vi.
+editor: vim
+
+# Scroll and click with the mouse. While it is on, hold shift to select
+# text in most terminals.
+mouse: true
+
+# Colour theme. Built in: terminal, onedark, tokyonight, catppuccin, gruvbox
+# and nord. "terminal" uses your terminal's own colours; the others use fixed
+# colours. The terminal background is never changed.
+# You can also use the name of one of your own themes from below.
+theme: terminal
+
+# Your own themes. Each one starts from a built-in theme given by "base"
+# (terminal if left out) and changes the colours you list. Colours are hex
+# values like "#ff9e64" or terminal colour numbers from 0 to 255; quote them.
+#
+# Colour keys:
+#   border      borders of panes that are not focused
+#   focus       border and title of the focused pane, keys in the footer
+#   text        normal text
+#   dim         secondary text and group names
+#   green       running services
+#   yellow      partly running environments and questions
+#   red         errors
+#   select_bg   background of the selected row
+#   select_fg   text of the selected row
+#
+# themes:
+#   sunset:
+#     base: onedark
+#     focus: "#ff9e64"
+#     select_bg: "#3b3052"
+
+# Change single colours of whichever theme is active, using the same keys.
+# colors:
+#   focus: "#7aa2f7"
+
+# Key bindings. Give an action one key or a list of keys, or [] to turn it
+# off. ctrl+c, esc and enter cannot be rebound. Actions and their defaults:
+#
+#   move_up: [k, up]          move_down: [j, down]
+#   next_pane: tab            prev_pane: shift+tab
+#   focus_environments: "1"   focus_services: "2"     focus_logs: "3"
+#   filter: /                 problems: "!"
+#   edit: e                   edit_env: E
+#   up: u                     down: d                 stop_start: s
+#   restart: r                recreate: R
+#   pull: p                   update_all: U
+#   logs: l                   shell: x                folder_shell: X
+#   refresh: ctrl+r           help: "?"               quit: q
+#   quit_to_folder: Q
+#
+# keys:
+#   recreate: F
+#   quit: [q, ctrl+d]
+```
