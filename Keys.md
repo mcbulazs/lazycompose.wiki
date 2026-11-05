@@ -11,6 +11,8 @@ see the keys you have set.
 | `!` | Show only environments with problems | `problems` |
 | `e` | Edit the compose file | `edit` |
 | `E` | Edit the environment's `.env` file, created if it does not exist yet | `edit_env` |
+| `n` | Create an environment, see [Usage](Usage#creating-and-moving-environments) | `new_env` |
+| `m` | Move or rename the selected environment (asks first if it has containers) | `move_env` |
 | `u` | `docker compose up -d` | `up` |
 | `d` | `docker compose down` (asks first) | `down` |
 | `s` | Stop the selected service, or start it if it is not running | `stop_start` |
@@ -33,8 +35,8 @@ service when the services pane is focused.
 
 These keep their meaning and cannot be rebound: `ctrl+c` always quits, `esc`
 cancels or clears (a filter, a search, a running update all), `enter` confirms
-input and `y` / `n` answer questions. In the log pane `n` / `N` jump to the
-older / newer search match, `g` / `G` to the top / bottom, and page up / down
+input and `y` / `n` answer questions. While searching in the log pane `n` / `N`
+jump to the older / newer search match instead of creating an environment, `g` / `G` to the top / bottom, and page up / down
 scroll.
 
 ## Mouse

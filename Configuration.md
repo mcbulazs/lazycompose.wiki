@@ -22,6 +22,8 @@ theme: terminal
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
 | `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). |
 | `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
+| `new_env_template` | | A compose file that new environments (`n`) start from. Without it they get a starter with one service. |
+| `new_env_create_dotenv` | `false` | Also create an empty `.env` in new environments. |
 | `theme` | `terminal` | A built-in theme or one of your own, see [Themes](Themes). |
 | `themes` | | Your own themes, see [Themes](Themes). |
 | `colors` | | Change single colours of the active theme, see [Themes](Themes). |
@@ -51,6 +53,10 @@ quick_access: true
 
 # Look for newer images twice a day.
 update_check: 12h
+
+# New environments start from this file and get an empty .env.
+new_env_template: ~/stacks/template.yml
+new_env_create_dotenv: true
 
 # Use one of the themes defined below.
 theme: homelab
@@ -151,6 +157,13 @@ quick_access: true
 # limit. Private registries are skipped. Set it to 0 to turn it off.
 update_check: 6h
 
+# New environments (the n key) get a docker-compose.yml from this file. Left
+# out, they get a starter with one service. "~" works here too.
+# new_env_template: ~/stacks/template.yml
+
+# Also create an empty .env file in new environments.
+new_env_create_dotenv: false
+
 # Colour theme. Built in: terminal, onedark, tokyonight, catppuccin, gruvbox
 # and nord. "terminal" uses your terminal's own colours; the others use fixed
 # colours. The terminal background is never changed.
@@ -190,7 +203,8 @@ theme: terminal
 #   focus_environments: "1"   focus_services: "2"     focus_logs: "3"
 #   filter: /                 problems: "!"
 #   edit: e                   edit_env: E
-#   up: u                     down: d                 stop_start: s
+#   new_env: n                move_env: m
+#   up: u                    down: d                 stop_start: s
 #   restart: r                recreate: R
 #   pull: p                   update_all: U
 #   logs: l                   shell: x                folder_shell: X

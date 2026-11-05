@@ -73,6 +73,34 @@ editor and the file changed, lazycompose runs `docker compose config -q`. If
 the file is valid it asks whether to apply the changes with `up -d`; if not,
 the error is shown in the log pane.
 
+## Creating and moving environments
+
+`n` asks for a folder, starting at the parent folder of the selected
+environment. Enter creates the folder, missing parents included, with a
+`docker-compose.yml`, and opens it in your editor. The new environment is
+selected but not started; after editing, lazycompose offers to start it like
+any other edit. The compose file comes from `new_env_template` if set, or a
+starter with one service. Set `new_env_create_dotenv: true` to also get an
+empty `.env` (only readable by you).
+
+`m` asks for a new folder for the selected environment, starting at its
+current one. Change the last part to rename it, or more to move it. If the
+environment has containers, lazycompose stops them with `docker compose down`
+first and asks before doing so; start it again with `u` afterwards. It also
+warns when:
+
+- the folder name changes, since the compose project name comes from it and
+  named volumes and networks do not carry over (set `name:` in the compose
+  file to keep them)
+- the compose file has paths starting with `../`, which point somewhere else
+  after a move
+
+Both refuse a folder that already exists, one outside the scanned roots
+(also through a symlink), one inside another environment, one in a folder the
+scan skips (hidden folders, `node_modules` and so on) and one deeper than
+`max_depth`, since lazycompose would not find it again. The error shows in the
+box; `esc` cancels.
+
 ## Update all
 
 `U` updates every environment that has at least one running service: `pull`,
