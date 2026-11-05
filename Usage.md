@@ -15,6 +15,18 @@ Environments are grouped by their parent folder. The status dot shows
 `●` all services running, `◐` some running, `○` down, followed by the number of
 running services out of the total.
 
+## Quick access
+
+The top of the list shows up to 5 environments you use most, ranked by how
+often and how recently you used them. Running an action on an environment
+(up, down, restart, pull, logs, edit, shell and so on) counts as a use; just
+moving the cursor over it does not. lazycompose starts on the first one.
+
+The section is worked out when lazycompose starts, so it does not move while
+you use it. It is hidden while filtering. Turn it off with
+`quick_access: false`. The history is kept in
+`~/.local/state/lazycompose/history.json` (or `$XDG_STATE_HOME`).
+
 lazycompose runs on the host, not in a container, since it calls
 `docker compose` and opens your editor. The user running it needs access to
 Docker (the `docker` group, or root).
@@ -68,6 +80,21 @@ then `up -d`, one environment at a time. Each gets one line in the log pane:
 `updated` (containers were recreated), `up to date` or `failed` with Docker's
 error. `esc` stops after the current environment. Environments that are down
 are skipped, since `up -d` would start them.
+
+## Image updates
+
+A service gets a `↑` when the registry has a newer image for its tag than the
+one its container runs. Its environment gets one in the list too, and the
+header counts them. lazycompose asks the registries 5 seconds after starting
+and then every `update_check` (6 hours by default).
+
+Only the image digest is fetched, with a HEAD request, which does not count
+against Docker Hub's pull limit. Images from private registries and images
+you built yourself are skipped. After a pull the marker stays until the
+container is recreated with `u`, since it still runs the old image; `U`
+does both.
+
+Set `update_check: 0` to turn it off.
 
 ## Status updates
 

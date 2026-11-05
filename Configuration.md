@@ -9,6 +9,8 @@ roots:
 max_depth: 0
 editor: nvim
 mouse: true
+quick_access: true
+update_check: 6h
 theme: terminal
 ```
 
@@ -18,6 +20,8 @@ theme: terminal
 | `max_depth` | `0` | How many folders deep to look under each root. `0` means no limit. |
 | `editor` | `vim` | Editor for `e` and `E`, e.g. `nvim` or `code --wait`. Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi. |
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
+| `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). |
+| `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
 | `theme` | `terminal` | A built-in theme or one of your own, see [Themes](Themes). |
 | `themes` | | Your own themes, see [Themes](Themes). |
 | `colors` | | Change single colours of the active theme, see [Themes](Themes). |
@@ -41,6 +45,12 @@ editor: nvim
 
 # Scroll and click with the mouse.
 mouse: true
+
+# Most used environments at the top of the list.
+quick_access: true
+
+# Look for newer images twice a day.
+update_check: 12h
 
 # Use one of the themes defined below.
 theme: homelab
@@ -129,6 +139,17 @@ editor: vim
 # Scroll and click with the mouse. While it is on, hold shift to select
 # text in most terminals.
 mouse: true
+
+# Show up to 5 environments you use most, by how often and how recently, at
+# the top of the list. Running an action on an environment counts as a use.
+# The history is kept in ~/.local/state/lazycompose/history.json.
+quick_access: true
+
+# How often to ask the image registries whether a newer image exists for a
+# service, like 6h or 30m. Services with an update get a ↑ marker. Only the
+# image digest is fetched, which does not count against Docker Hub's pull
+# limit. Private registries are skipped. Set it to 0 to turn it off.
+update_check: 6h
 
 # Colour theme. Built in: terminal, onedark, tokyonight, catppuccin, gruvbox
 # and nord. "terminal" uses your terminal's own colours; the others use fixed
