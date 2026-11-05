@@ -22,10 +22,17 @@ often and how recently you used them. Running an action on an environment
 (up, down, restart, pull, logs, edit, shell and so on) counts as a use; just
 moving the cursor over it does not. lazycompose starts on the first one.
 
-The section is worked out when lazycompose starts, so it does not move while
-you use it. It is hidden while filtering. Turn it off with
-`quick_access: false`. The history is kept in
-`~/.local/state/lazycompose/history.json` (or `$XDG_STATE_HOME`).
+Press `f` to pin the selected environment. Pinned environments come first,
+with a `★`, in the order you pinned them, and the most used ones fill the
+rest of the 5 places. Pins never drop out with age; `f` again unpins. If you
+pin 5 or more, all of them show and none come from use. Pins follow an
+environment when you move or rename it with `m`.
+
+The section is worked out when lazycompose starts, after a rescan and when
+you pin or unpin, so it does not move while you use it. It is hidden while
+filtering. Turn the ranking by use off with `quick_access: false`; the
+section is then called "pinned" and shows only your pins. Uses and pins are
+kept in `~/.local/state/lazycompose/history.json` (or `$XDG_STATE_HOME`).
 
 lazycompose runs on the host, not in a container, since it calls
 `docker compose` and opens your editor. The user running it needs access to

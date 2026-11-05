@@ -20,7 +20,7 @@ theme: terminal
 | `max_depth` | `0` | How many folders deep to look under each root. `0` means no limit. |
 | `editor` | `vim` | Editor for `e` and `E`, e.g. `nvim` or `code --wait`. Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi. |
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
-| `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). |
+| `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). Pinned environments show even when it is off. |
 | `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
 | `new_env_template` | | A compose file that new environments (`n`) start from. Without it they get a starter with one service. |
 | `new_env_create_dotenv` | `false` | Also create an empty `.env` in new environments. |
@@ -148,7 +148,8 @@ mouse: true
 
 # Show up to 5 environments you use most, by how often and how recently, at
 # the top of the list. Running an action on an environment counts as a use.
-# The history is kept in ~/.local/state/lazycompose/history.json.
+# Environments pinned with f always show first, with a star, even when this
+# is off. Uses and pins are kept in ~/.local/state/lazycompose/history.json.
 quick_access: true
 
 # How often to ask the image registries whether a newer image exists for a
@@ -203,7 +204,7 @@ theme: terminal
 #   focus_environments: "1"   focus_services: "2"     focus_logs: "3"
 #   filter: /                 problems: "!"
 #   edit: e                   edit_env: E
-#   new_env: n                move_env: m
+#   new_env: n                move_env: m             pin: f
 #   up: u                    down: d                 stop_start: s
 #   restart: r                recreate: R
 #   pull: p                   update_all: U

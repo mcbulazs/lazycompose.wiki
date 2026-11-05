@@ -13,6 +13,7 @@ see the keys you have set.
 | `E` | Edit the environment's `.env` file, created if it does not exist yet | `edit_env` |
 | `n` | Create an environment, see [Usage](Usage#creating-and-moving-environments) | `new_env` |
 | `m` | Move or rename the selected environment (asks first if it has containers) | `move_env` |
+| `f` | Pin or unpin the selected environment, see [Usage](Usage#quick-access) | `pin` |
 | `u` | `docker compose up -d` | `up` |
 | `d` | `docker compose down` (asks first) | `down` |
 | `s` | Stop the selected service, or start it if it is not running | `stop_start` |
