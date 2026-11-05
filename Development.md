@@ -67,4 +67,5 @@ git push origin v0.1.0
 `lazycompose -update` depends on this layout: tags like `v1.2.3` (other tags
 are not offered as updates), archives called
 `lazycompose_linux_<arch>.tar.gz` with the `lazycompose` binary inside, and a
-`checksums.txt` next to them. Keep those names when changing the workflow.
+`checksums.txt` next to them. Keep those names when changing the workflow;
+`install.sh` uses them too.

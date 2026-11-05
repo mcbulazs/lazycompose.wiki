@@ -6,7 +6,22 @@ restart, pull, edit and tail logs without leaving the terminal.
 
 ## Getting started
 
-Install the latest release (Linux amd64; use `arm64` for ARM boards):
+Install the latest release (Linux x86_64 or ARM64):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mcbulazs/lazycompose/main/install.sh | sh
+```
+
+The script picks the archive for your machine, checks it against the
+release's `checksums.txt` and installs `lazycompose` into `/usr/local/bin`,
+with `sudo` if needed. Options go after `sh -s --`:
+
+| Option | What it does |
+| --- | --- |
+| `-b DIR` | Install into `DIR`, like `~/.local/bin` |
+| `-v VERSION` | Install a given release, like `v0.4.0` |
+
+It works with curl or wget, and with busybox (Alpine). Without the script:
 
 ```sh
 curl -fsSL https://github.com/mcbulazs/lazycompose/releases/latest/download/lazycompose_linux_amd64.tar.gz | tar -xz lazycompose
@@ -22,8 +37,12 @@ sudo lazycompose -update
 It downloads the latest release, checks it against the release's
 `checksums.txt` and replaces the binary; a failed download leaves the old one
 in place. lazycompose mentions a new release in its header, once a day.
-Releases before v0.3.1 do not have `-update` yet; install those with the
+Releases before v0.4.0 do not have `-update` yet; install those with the
 commands above.
+
+A binary in `/usr/bin` (or `/bin`, or the nix store) was installed
+by a package manager, so `-update` refuses to replace it and the header says
+to update it with the package manager instead.
 
 Point it at the folder that holds your stacks:
 

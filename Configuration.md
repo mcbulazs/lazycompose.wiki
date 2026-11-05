@@ -116,7 +116,7 @@ Flags override the config:
 | `-config FILE` | Use a different config file. |
 | `-cd-file FILE` | Where `Q` writes the selected folder, see [Shell integration](Shell-integration). |
 | `-version` | Print the version and exit. |
-| `-update` | Update to the latest release and exit. Use `sudo` when the binary is in a folder only root can write, like `/usr/local/bin`. |
+| `-update` | Update to the latest release and exit. Use `sudo` when the binary is in a folder only root can write, like `/usr/local/bin`. A binary in `/usr/bin` belongs to a package manager and is left alone. |
 
 ## Default config file
 
