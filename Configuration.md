@@ -22,6 +22,7 @@ theme: terminal
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
 | `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). Pinned environments show even when it is off. |
 | `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
+| `version_check` | `true` | Once a day, look on GitHub for a newer lazycompose release and mention it in the header. `lazycompose -update` installs it. Development builds never look. |
 | `new_compose_filename` | `docker-compose.yml` | The compose file name of new environments (`n`): `compose.yaml`, `compose.yml`, `docker-compose.yaml` or `docker-compose.yml`. Other names are refused, since the scan would not find them. |
 | `new_env_template` | | A compose file that new environments (`n`) start from. Without it they get a starter with one service. |
 | `new_env_create_dotenv` | `false` | Also create an empty `.env` in new environments. |
@@ -115,6 +116,7 @@ Flags override the config:
 | `-config FILE` | Use a different config file. |
 | `-cd-file FILE` | Where `Q` writes the selected folder, see [Shell integration](Shell-integration). |
 | `-version` | Print the version and exit. |
+| `-update` | Update to the latest release and exit. Use `sudo` when the binary is in a folder only root can write, like `/usr/local/bin`. |
 
 ## Default config file
 
@@ -160,6 +162,10 @@ quick_access: true
 # image digest is fetched, which does not count against Docker Hub's pull
 # limit. Private registries are skipped. Set it to 0 to turn it off.
 update_check: 6h
+
+# Once a day, look on GitHub for a newer lazycompose release and mention it
+# in the header. lazycompose -update installs it.
+version_check: true
 
 # The compose file name of new environments (the n key): compose.yaml,
 # compose.yml, docker-compose.yaml or docker-compose.yml.

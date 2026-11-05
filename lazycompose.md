@@ -13,6 +13,18 @@ curl -fsSL https://github.com/mcbulazs/lazycompose/releases/latest/download/lazy
 sudo install -m 755 lazycompose /usr/local/bin/lazycompose
 ```
 
+To update it later:
+
+```sh
+sudo lazycompose -update
+```
+
+It downloads the latest release, checks it against the release's
+`checksums.txt` and replaces the binary; a failed download leaves the old one
+in place. lazycompose mentions a new release in its header, once a day.
+Releases before v0.3.1 do not have `-update` yet; install those with the
+commands above.
+
 Point it at the folder that holds your stacks:
 
 ```sh
