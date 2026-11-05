@@ -58,6 +58,12 @@ Most actions work on the whole environment, or on the selected service when
 the services pane is focused: `u` up, `r` restart, `R` force recreate, `p`
 pull and `l` logs.
 
+## Zoom
+
+`z` makes the focused pane full screen, for long logs or many services on a
+small terminal. Switching panes with `tab` or `1` `2` `3` shows the other pane
+zoomed; `z` or `esc` goes back.
+
 ## Logs and command output
 
 The log pane follows the selected environment, or the selected service while
@@ -84,7 +90,9 @@ the error is shown in the log pane.
 
 `n` asks for a folder, starting at the parent folder of the selected
 environment. Enter creates the folder, missing parents included, with a
-`docker-compose.yml`, and opens it in your editor. The new environment is
+compose file, and opens it in your editor. The file is called
+`docker-compose.yml` unless `new_compose_filename` says otherwise, for
+example `compose.yaml`. The new environment is
 selected but not started; after editing, lazycompose offers to start it like
 any other edit. The compose file comes from `new_env_template` if set, or a
 starter with one service. Set `new_env_create_dotenv: true` to also get an
@@ -115,6 +123,19 @@ then `up -d`, one environment at a time. Each gets one line in the log pane:
 `updated` (containers were recreated), `up to date` or `failed` with Docker's
 error. `esc` stops after the current environment. Environments that are down
 are skipped, since `up -d` would start them.
+
+## Old images
+
+A pull leaves the previous version of an image behind, untagged, and over
+time they fill the disk. `P` lists the untagged images that no container uses,
+running or stopped, with the image each was an older version of, its size
+and age. After asking, it removes exactly those with `docker image rm`. An
+image that a container started using in the meantime is refused by docker
+and kept.
+
+The size is an upper bound, since images can share layers; docker prints
+what it removed. After update all, the status line says how many old images
+there are.
 
 ## Image updates
 

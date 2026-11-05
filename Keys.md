@@ -21,6 +21,8 @@ search the keys you have set, with the exact command each one runs.
 | `R` | `docker compose up -d --force-recreate` (asks first) | `recreate` |
 | `p` | `docker compose pull` | `pull` |
 | `U` | Update all running environments: `pull`, then `up -d`, one at a time (asks first) | `update_all` |
+| `P` | Remove old images no container uses, see [Usage](Usage#old-images) (asks first) | `clean_images` |
+| `z` | Zoom the focused pane to full screen, or back; `esc` also goes back | `zoom` |
 | `l` | Fetch the logs again | `logs` |
 | `x` | Open a shell in the selected service (bash if it has it, otherwise sh) | `shell` |
 | `X` | Open your shell in the environment's folder, see [Shell integration](Shell-integration#shell-in-the-folder) | `folder_shell` |
@@ -35,7 +37,7 @@ service when the services pane is focused.
 
 ## Keys window and action menu
 
-The bottom line only shows `?`, `:`, `/` and `q`. The rest are in two
+The bottom line only shows `?`, `:`, `/` and `q`, and each can be clicked. The rest are in two
 search windows:
 
 - `?` lists every key, including the fixed ones below.
@@ -61,8 +63,18 @@ scroll.
 
 ## Mouse
 
-The wheel scrolls the pane under the pointer and a click selects an
-environment or service. Turn it off with `mouse: false` in the config.
+Everything can be done with the mouse:
+
+- The wheel scrolls the pane under the pointer, and a click selects an
+  environment or service and focuses its pane.
+- `? keys`, `: run`, `/ filter` and `q quit` in the bottom line can be
+  clicked.
+- In the keys window and the action menu, the wheel moves, a click selects
+  an entry and a second click runs it. A click outside closes the window.
+- A question shows `y yes` and `n no` buttons to click.
+- A click outside the folder box of `n` and `m` cancels it.
+
+Turn it off with `mouse: false` in the config.
 
 ## Custom keys
 
