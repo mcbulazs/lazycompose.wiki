@@ -45,14 +45,19 @@ key presses and Docker results to the model.
 | `internal/selfupdate` | Finding and installing a new lazycompose release |
 | `internal/ui` | The Bubble Tea models, keys and themes |
 
-## README screenshot
+## README screenshot and demo
 
-`docs/screenshot/make.sh` makes `docs/screenshot.png`. It starts the demo
-stacks in `docs/screenshot/testdata` (alpine containers named like real apps,
-in projects called `shot-*`), runs lazycompose against them in a container
-with the hostname `homeserver`, and renders the screen with headless
-Chromium. It needs docker, tmux, go, python3, chromium and ImageMagick, and
-cleans up after itself. Run it whenever the main screen changes.
+`docs/screenshot/make.sh` makes `docs/screenshot.png`, `make.sh gif` makes
+`docs/demo.gif` (the demo at the top of the README) and `make.sh all` both.
+It starts the demo stacks in `docs/screenshot/testdata` (alpine containers
+named like real apps, in projects called `shot-*`) and runs lazycompose
+against them in a container with the hostname `homeserver`.
+
+The screenshot is rendered with headless Chromium and needs docker, tmux, go,
+python3, chromium and ImageMagick. The GIF is recorded by
+[vhs](https://github.com/charmbracelet/vhs) in its Docker image, from the
+keys in `docs/screenshot/demo.tape`, and needs only docker and go. Both clean
+up after themselves. Run it whenever the main screen changes.
 
 ## Releasing
 

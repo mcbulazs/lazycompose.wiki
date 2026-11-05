@@ -2,7 +2,7 @@ A terminal UI for managing Docker Compose stacks on a server. It scans your
 app folders for compose files, shows what is running, and lets you start, stop,
 restart, pull, edit and tail logs without leaving the terminal.
 
-![lazycompose showing environments, services and live logs](https://github.com/mcbulazs/lazycompose/raw/main/docs/screenshot.png)
+![lazycompose: moving through stacks with live logs, taking one down and up, editing and applying its compose file, zooming it, the command palette and the keys search](https://github.com/mcbulazs/lazycompose/raw/main/docs/demo.gif)
 
 ## Getting started
 
