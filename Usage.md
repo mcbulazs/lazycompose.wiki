@@ -64,6 +64,20 @@ pull and `l` logs.
 small terminal. Switching panes with `tab` or `1` `2` `3` shows the other pane
 zoomed; `z` or `esc` goes back.
 
+## Compose file
+
+The log pane has two tabs, `Logs` and `Compose`. `v` (or a click on a tab)
+switches between them, and the choice stays while you move around: in
+Compose mode every environment you select shows its compose file, with line
+numbers and colours. With the services pane focused it opens at the selected
+service. A `compose.override.yaml` next to it is shown below the file.
+
+The file is shown as written, so `${VARIABLES}` stay as they are and no
+values from `.env` end up on screen. It is read again after you edit it with
+`e` and on `ctrl+r`. Scrolling, `/` search and `z` zoom work like in the
+logs, and `l` goes back to the logs. lazycompose remembers the tab for the
+next start, and command output still takes over the pane while it runs.
+
 ## Logs and command output
 
 The log pane follows the selected environment, or the selected service while

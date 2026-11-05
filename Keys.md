@@ -23,6 +23,7 @@ search the keys you have set, with the exact command each one runs.
 | `U` | Update all running environments: `pull`, then `up -d`, one at a time (asks first) | `update_all` |
 | `P` | Remove old images no container uses, see [Usage](Usage#old-images) (asks first) | `clean_images` |
 | `z` | Zoom the focused pane to full screen, or back; `esc` also goes back | `zoom` |
+| `v` | Show the compose file in the log pane instead of the logs, or the logs again, see [Usage](Usage#compose-file) | `compose_view` |
 | `l` | Fetch the logs again | `logs` |
 | `x` | Open a shell in the selected service (bash if it has it, otherwise sh) | `shell` |
 | `X` | Open your shell in the environment's folder, see [Shell integration](Shell-integration#shell-in-the-folder) | `folder_shell` |

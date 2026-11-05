@@ -39,7 +39,20 @@ key presses and Docker results to the model.
 | `cmd/lazycompose` | Flags, config file, starting the UI |
 | `internal/discover` | Finding environments under the roots |
 | `internal/compose` | Running `docker compose` and parsing its JSON |
+| `internal/history` | Uses, pins and the log pane tab, for quick access |
+| `internal/registry` | Asking registries for image digests, for update markers |
+| `internal/stackfs` | Creating, moving and checking environment folders |
+| `internal/selfupdate` | Finding and installing a new lazycompose release |
 | `internal/ui` | The Bubble Tea models, keys and themes |
+
+## README screenshot
+
+`docs/screenshot/make.sh` makes `docs/screenshot.png`. It starts the demo
+stacks in `docs/screenshot/testdata` (alpine containers named like real apps,
+in projects called `shot-*`), runs lazycompose against them in a container
+with the hostname `homeserver`, and renders the screen with headless
+Chromium. It needs docker, tmux, go, python3, chromium and ImageMagick, and
+cleans up after itself. Run it whenever the main screen changes.
 
 ## Releasing
 
