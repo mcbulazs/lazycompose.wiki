@@ -21,7 +21,7 @@ lazycompose -root /srv/stacks
 
 The first run creates `~/.config/lazycompose/config.yaml` with a comment for
 every option. Set `roots` there to make the folder permanent. Press `?` inside
-lazycompose to see all keys.
+lazycompose to search all keys, or `:` to find an action by name and run it.
 
 ## Pages
 

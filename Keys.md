@@ -1,6 +1,6 @@
 Lowercase keys act on the selection; the capital of the same letter is the
 stronger version (`r` restart, `R` force recreate). Press `?` in lazycompose to
-see the keys you have set.
+search the keys you have set, with the exact command each one runs.
 
 | Key | Action | Name in config |
 | --- | --- | --- |
@@ -25,17 +25,36 @@ see the keys you have set.
 | `x` | Open a shell in the selected service (bash if it has it, otherwise sh) | `shell` |
 | `X` | Open your shell in the environment's folder, see [Shell integration](Shell-integration#shell-in-the-folder) | `folder_shell` |
 | `ctrl+r` | Refresh and rescan folders | `refresh` |
-| `?` | Show all keys | `help` |
+| `?` | Search all keys, with the command each runs, see [below](#keys-window-and-action-menu) | `help` |
+| `:` | Search for an action and run it, see [below](#keys-window-and-action-menu) | `commands` |
 | `q` | Quit | `quit` |
 | `Q` | Quit and leave your shell in the selected folder, see [Shell integration](Shell-integration#change-directory-on-quit) | `quit_to_folder` |
 
 `u`, `r`, `R`, `p` and `l` act on the whole environment, or on the selected
 service when the services pane is focused.
 
+## Keys window and action menu
+
+The bottom line only shows `?`, `:`, `/` and `q`. The rest are in two
+search windows:
+
+- `?` lists every key, including the fixed ones below.
+- `:` lists only the actions you can run, most recently used first.
+
+Type to search, by key (`R`), by name (`restart`) or by another word for it
+(`rename` finds move, `favourite` finds pin). `↑` / `↓` (or `ctrl+n` /
+`ctrl+p`) move, `enter` runs the selected action as if you had pressed its
+key, and `esc` or the same key again closes the window.
+
+Each row shows the command the action runs on the current selection, like
+`docker compose up -d web` when the services pane is focused. The line at the
+bottom shows it in full, with the compose file, or why the action cannot run
+right now, like a shell for a service that is not running.
+
 ## Fixed keys
 
 These keep their meaning and cannot be rebound: `ctrl+c` always quits, `esc`
-cancels or clears (a filter, a search, a running update all), `enter` confirms
+cancels, closes or clears (a filter, a search, a running update all), `enter` confirms
 input and `y` / `n` answer questions. While searching in the log pane `n` / `N`
 jump to the older / newer search match instead of creating an environment, `g` / `G` to the top / bottom, and page up / down
 scroll.
