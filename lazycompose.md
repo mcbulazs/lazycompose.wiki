@@ -44,6 +44,18 @@ A binary in `/usr/bin` (or `/bin`, or the nix store) was installed
 by a package manager, so `-update` refuses to replace it and the header says
 to update it with the package manager instead.
 
+lazycompose needs Docker with the compose plugin (`docker compose`). At
+start it checks that `docker` is in `PATH`, that `docker compose` works and
+that it can reach the Docker daemon, and if one of them fails it says what to
+do instead of opening:
+
+| Message | What to do |
+| --- | --- |
+| docker was not found in PATH | [Install Docker](https://docs.docker.com/engine/install/) |
+| docker compose is not installed | Install the [compose plugin](https://docs.docker.com/compose/install/) (`docker-compose-plugin`) |
+| no permission to use the Docker daemon | Add yourself to the `docker` group (`sudo usermod -aG docker $USER`, then log in again), or run it with `sudo` |
+| cannot reach the Docker daemon | Start it (`sudo systemctl start docker`, or open Docker Desktop), or check `DOCKER_HOST` |
+
 Point it at the folder that holds your stacks:
 
 ```sh
