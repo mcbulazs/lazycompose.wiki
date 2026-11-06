@@ -98,8 +98,9 @@ In the log pane, `/` searches. `n` and `N` jump to the older and newer match,
 `e` opens the compose file and `E` the `.env` file next to it in your editor
 (see `editor` in the [configuration](Configuration)). When you close the
 editor and the file changed, lazycompose runs `docker compose config -q`. If
-the file is valid it asks whether to apply the changes with `up -d`; if not,
-the error is shown in the log pane.
+the file is valid it asks whether to apply the changes with `up -d`: `y`, or
+the `up` key (`u`), applies them, `n` leaves them for later. If not, the error
+is shown in the log pane.
 
 ## Creating and moving environments
 
