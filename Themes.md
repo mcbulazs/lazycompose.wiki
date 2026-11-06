@@ -52,3 +52,14 @@ Colours are hex values (`"#ff9e64"`, quoted) or terminal colour numbers from
 | `select_fg` | Text of the selected row |
 
 A typo in a colour name or value is reported when lazycompose starts.
+
+Hex colours need a terminal with truecolor. Where there is none, for example
+in tmux without truecolor turned on, lazycompose picks the closest of the 256
+colours instead. With only 16 colours, `red`, `green` and `yellow` use the
+terminal's own red, green and yellow, `text` is white, `border` and `dim` are
+grey, and `focus` and `select_bg` go by their hue. To get the exact colours in
+tmux, add this to `~/.tmux.conf`:
+
+```
+set -as terminal-features ",*:RGB"
+```
