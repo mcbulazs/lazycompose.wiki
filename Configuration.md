@@ -1,6 +1,16 @@
-On first run lazycompose creates `~/.config/lazycompose/config.yaml` with the
-defaults and a comment for every option. It never overwrites an existing file;
-delete it to get a fresh commented copy.
+On first run lazycompose creates its config file with the defaults and a
+comment for every option. It never overwrites an existing file; delete it to
+get a fresh commented copy.
+
+| System | Config file |
+| --- | --- |
+| Linux, macOS | `~/.config/lazycompose/config.yaml`, or `$XDG_CONFIG_HOME/lazycompose/config.yaml` |
+| Windows | `%AppData%\lazycompose\config.yaml` |
+
+`c` (or `:` and "config") opens it in your editor and shows its path. After
+saving, lazycompose reads it again and tells you if something in it is wrong;
+the changes apply from the next start. `lazycompose -help` also shows the path,
+as the default of `-config`.
 
 ```yaml
 roots:
@@ -18,7 +28,7 @@ theme: terminal
 | --- | --- | --- |
 | `roots` | your home folder | Folders to scan for compose files. `~` is your home folder. |
 | `max_depth` | `0` | How many folders deep to look under each root. `0` means no limit. |
-| `editor` | `vim` | Editor for `e` and `E`, e.g. `nvim` or `code --wait`. Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi. |
+| `editor` | `vim`, `""` on Windows | Editor for `e`, `E` and `c`, e.g. `nvim` or `code --wait`. Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi (or notepad on Windows). |
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
 | `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). Pinned environments show even when it is off. |
 | `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
@@ -116,7 +126,7 @@ Flags override the config:
 | `-config FILE` | Use a different config file. |
 | `-cd-file FILE` | Where `Q` writes the selected folder, see [Shell integration](Shell-integration). |
 | `-version` | Print the version and exit. |
-| `-update` | Update to the latest release and exit. Use `sudo` when the binary is in a folder only root can write, like `/usr/local/bin`. A binary in `/usr/bin` belongs to a package manager and is left alone. |
+| `-update` | Update to the latest release and exit. Use `sudo` when the binary is in a folder only root can write, like `/usr/local/bin`. A binary from a package manager (in `/usr/bin`, Homebrew, nix, Scoop or winget) is left alone. |
 
 ## Default config file
 
@@ -144,7 +154,8 @@ max_depth: 0
 
 # Editor for the e key. It can include arguments; graphical editors need a
 # flag that waits until the file is closed, like "code --wait".
-# Set it to "" to use $VISUAL, then $EDITOR, then nvim or vi.
+# Set it to "" to use $VISUAL, then $EDITOR, then nvim or vi (or notepad on
+# Windows, where it is "" to begin with).
 editor: vim
 
 # Scroll and click with the mouse. While it is on, hold shift to select
@@ -216,7 +227,7 @@ theme: terminal
 #   next_pane: tab            prev_pane: shift+tab
 #   focus_environments: "1"   focus_services: "2"     focus_logs: "3"
 #   filter: /                 problems: "!"
-#   edit: e                   edit_env: E
+#   edit: e                   edit_env: E             edit_config: c
 #   new_env: n                move_env: m             pin: f
 #   up: u                    down: d                 stop_start: s
 #   restart: r                recreate: R

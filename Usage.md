@@ -32,7 +32,8 @@ The section is worked out when lazycompose starts, after a rescan and when
 you pin or unpin, so it does not move while you use it. It is hidden while
 filtering. Turn the ranking by use off with `quick_access: false`; the
 section is then called "pinned" and shows only your pins. Uses and pins are
-kept in `~/.local/state/lazycompose/history.json` (or `$XDG_STATE_HOME`).
+kept in `~/.local/state/lazycompose/history.json` (or `$XDG_STATE_HOME`;
+`%LocalAppData%` on Windows).
 
 lazycompose runs on the host, not in a container, since it calls
 `docker compose` and opens your editor. The user running it needs access to

@@ -6,7 +6,8 @@ restart, pull, edit and tail logs without leaving the terminal.
 
 ## Getting started
 
-Install the latest release (Linux x86_64 or ARM64):
+lazycompose runs on Linux, macOS and Windows, on x86_64 and ARM64. On Linux
+and macOS, install the latest release with:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mcbulazs/lazycompose/main/install.sh | sh
@@ -21,7 +22,11 @@ with `sudo` if needed. Options go after `sh -s --`:
 | `-b DIR` | Install into `DIR`, like `~/.local/bin` |
 | `-v VERSION` | Install a given release, like `v0.4.0` |
 
-It works with curl or wget, and with busybox (Alpine). Without the script:
+It works with curl or wget, and with busybox (Alpine). On Windows, download
+`lazycompose_windows_amd64.zip` (or `arm64`) from the
+[latest release](https://github.com/mcbulazs/lazycompose/releases/latest) and
+put `lazycompose.exe` in a folder in your `PATH`. Without the script on Linux
+(use `darwin` instead of `linux` on macOS):
 
 ```sh
 curl -fsSL https://github.com/mcbulazs/lazycompose/releases/latest/download/lazycompose_linux_amd64.tar.gz | tar -xz lazycompose
@@ -40,9 +45,9 @@ in place. lazycompose mentions a new release in its header, once a day.
 Releases before v0.4.0 do not have `-update` yet; install those with the
 commands above.
 
-A binary in `/usr/bin` (or `/bin`, or the nix store) was installed
-by a package manager, so `-update` refuses to replace it and the header says
-to update it with the package manager instead.
+A binary in `/usr/bin` (or `/bin`, the nix store, Homebrew, Scoop or winget)
+was installed by a package manager, so `-update` refuses to replace it and the
+header says to update it with the package manager instead.
 
 lazycompose needs Docker with the compose plugin (`docker compose`). At
 start it checks that `docker` is in `PATH`, that `docker compose` works and
@@ -62,8 +67,10 @@ Point it at the folder that holds your stacks:
 lazycompose -root /srv/stacks
 ```
 
-The first run creates `~/.config/lazycompose/config.yaml` with a comment for
-every option. Set `roots` there to make the folder permanent. Press `?` inside
+The first run creates `~/.config/lazycompose/config.yaml` (`%AppData%` on
+Windows, see [Configuration](Configuration)) with a comment for every option.
+Set `roots` there to make the folder permanent; `c` opens it from inside
+lazycompose. Press `?` inside
 lazycompose to search all keys, or `:` to find an action by name and run it.
 
 ## Pages

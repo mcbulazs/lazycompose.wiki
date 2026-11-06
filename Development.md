@@ -28,7 +28,7 @@ To stamp a version into the binary, add `-X main.version=v0.1.0` to
 go test ./...
 ```
 
-The tests need neither Docker nor a terminal: `docker compose` output is read
+CI runs them on Linux, macOS and Windows. The tests need neither Docker nor a terminal: `docker compose` output is read
 from fixtures in `internal/compose/testdata`, and the UI is driven by sending
 key presses and Docker results to the model.
 
@@ -61,8 +61,9 @@ up after themselves. Run it whenever the main screen changes.
 
 ## Releasing
 
-Push a tag starting with `v` and GitHub Actions builds the Linux binaries
-(amd64 and arm64) and publishes a release with checksums:
+Push a tag starting with `v` and GitHub Actions builds the binaries for
+Linux, macOS and Windows (amd64 and arm64 each) and publishes a release with
+checksums:
 
 ```sh
 git tag v0.1.0
@@ -71,6 +72,7 @@ git push origin v0.1.0
 
 `lazycompose -update` depends on this layout: tags like `v1.2.3` (other tags
 are not offered as updates), archives called
-`lazycompose_linux_<arch>.tar.gz` with the `lazycompose` binary inside, and a
+`lazycompose_<os>_<arch>.tar.gz` with the `lazycompose` binary inside (a
+`.zip` with `lazycompose.exe` on Windows), and a
 `checksums.txt` next to them. Keep those names when changing the workflow;
 `install.sh` uses them too.

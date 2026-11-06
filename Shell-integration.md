@@ -37,6 +37,20 @@ function lc
 end
 ```
 
+PowerShell, in your `$PROFILE`:
+
+```powershell
+function lc {
+    $tmp = New-TemporaryFile
+    lazycompose -cd-file $tmp @args
+    $dir = Get-Content $tmp -Raw
+    Remove-Item $tmp
+    if ($dir -and (Test-Path -PathType Container $dir)) {
+        Set-Location $dir
+    }
+}
+```
+
 Then start it with `lc` instead of `lazycompose`. Any flags are passed on, for
 example `lc -root /srv/stacks`.
 
@@ -46,7 +60,8 @@ example `lc -root /srv/stacks`.
 
 - Inside tmux it opens a new tmux window in that folder, named after the
   environment, and lazycompose keeps running in its own window.
-- Outside tmux it starts a nested shell (`$SHELL`, or `sh`). Type `exit` to
+- Outside tmux it starts a nested shell (`$SHELL`, or `sh`; on Windows
+  PowerShell, or `cmd` without it). Type `exit` to
   come back; lazycompose then refreshes, in case you changed the compose file.
 
 ## Shell in a container

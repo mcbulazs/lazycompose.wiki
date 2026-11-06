@@ -11,6 +11,7 @@ search the keys you have set, with the exact command each one runs.
 | `!` | Show only environments with problems | `problems` |
 | `e` | Edit the compose file | `edit` |
 | `E` | Edit the environment's `.env` file, created if it does not exist yet | `edit_env` |
+| `c` | Edit the lazycompose config file, see [Configuration](Configuration) | `edit_config` |
 | `n` | Create an environment, see [Usage](Usage#creating-and-moving-environments) | `new_env` |
 | `m` | Move or rename the selected environment (asks first if it has containers) | `move_env` |
 | `f` | Pin or unpin the selected environment, see [Usage](Usage#quick-access) | `pin` |
