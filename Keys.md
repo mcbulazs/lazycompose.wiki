@@ -18,7 +18,7 @@ search the keys you have set, with the exact command each one runs.
 | `u` | `docker compose up -d` | `up` |
 | `d` | `docker compose down` (asks first); on a service, stops and removes only its containers | `down` |
 | `s` | Stop the selected service, or start it if it is not running | `stop_start` |
-| `r` | `docker compose restart` | `restart` |
+| `r` | `docker compose restart` (asks first; `r` again restarts) | `restart` |
 | `R` | `docker compose up -d --force-recreate` (asks first) | `recreate` |
 | `p` | `docker compose pull` | `pull` |
 | `U` | Update all running environments: `pull`, then `up -d`, one at a time (asks first) | `update_all` |
@@ -66,9 +66,10 @@ input and `y` / `n` answer questions. While searching in the log pane `n` / `N`
 jump to the older / newer search match instead of creating an environment, `g` / `G` to the top / bottom, and page up / down
 scroll.
 
-In the environments list, `←` closes the group of the selected environment
-(and on a closed group, its root), and `→`, `enter` or `space` opens a closed
-group, see [Usage](Usage#groups).
+In the environments list, `enter` or `space` on a heading opens or closes
+it, `←` closes the group of the selection (on a closed group, its root) and
+`→` opens a closed heading. On a heading, `u` `d` `r` `R` `p` and `U` run on
+every stack under it, see [Usage](Usage#groups).
 
 ## Mouse
 

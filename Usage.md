@@ -19,26 +19,32 @@ running services out of the total.
 
 ## Groups
 
-With more than one root, each root is a heading, in the order of `roots` in
-the config, with its folder groups under it. Root and folder headings can be
-closed:
+Folders are shown as a tree: a subfolder like `infra/monitoring/` is a
+heading inside `infra/`, after the stacks of `infra/` itself. With more than
+one root, each root is a heading too, in the order of `roots` in the config,
+with its folders under it. Root and folder headings can be closed, and a
+closed one hides everything below it:
 
-- `←` on an environment closes its group, and the cursor stays on the
-  heading. `←` on a closed group closes the root it is in.
-- `→`, `enter` or `space` on a closed heading opens it; a click on any
-  heading opens or closes it.
+- `j` / `k` stop on headings as on environments. `enter` or `space` on a
+  heading opens or closes it; so does a click.
+- `←` closes: on an environment its group, on a heading that heading, and on
+  a closed group the root it is in. `→` opens a closed heading.
 - A closed heading shows the running and total services of what is in it,
   red when something there has a problem, and `↑` when an image update is
   waiting.
+- On a heading, `u` `d` `r` `R` `p` run on every stack under it, one after
+  the other, after asking: `u` and `p` on all of them, `d`, `r` and `R` on
+  those that have containers. `U` updates the running ones under it, like
+  update all. The log pane shows each result, and `esc` stops after the
+  current stack.
 
-Moving with `j` / `k` passes over open headings and stops on closed ones.
-The filter `/` and problems only `!` look into closed groups too. lazycompose
-remembers which headings you closed.
+The filter `/` and problems only `!` look into closed groups too.
+lazycompose remembers which headings you closed.
 
 A [remote root](Configuration#remote-roots) starts closed, and its host is
 not contacted until you open it: then lazycompose connects, asks for your
-key's passphrase if ssh needs it, and scans it. Until then its environments
-in quick access show dim; `enter` on one connects too.
+key's passphrase in a popup if ssh needs it, and scans it. Until then its
+environments in quick access show dim; `enter` on one connects too.
 
 ## Quick access
 
@@ -133,7 +139,15 @@ open, when lazycompose quits.
 save, lazycompose runs `docker compose config -q`. If the file is valid it
 asks whether to apply the changes with `up -d`: `y`, or the `up` key (`u`),
 applies them, `n` leaves them for later. If not, the error is shown in the
-log pane.
+log pane. With `after_edit: apply` in the [config](Configuration) a valid
+edit is applied right away, and with `after_edit: check` it is only checked.
+
+Questions like this one, and those before down, restart and the other
+actions that stop or change containers, show in a box in the middle of the
+screen. `y` or a click on yes answers, `n`, `esc` or a click on no cancels;
+the yes button also names a key that answers yes, like `u` here or `r`
+again for a restart. `confirm: false` in the config runs those actions
+without asking.
 
 A graphical editor like VS Code can stay open: keep editing and saving, and
 each save is checked again. The file is watched until you edit another one

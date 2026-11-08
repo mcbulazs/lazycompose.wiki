@@ -30,6 +30,8 @@ theme: terminal
 | `max_depth` | `0` | How many folders deep to look under each root. `0` means no limit. |
 | `editor` | `vim`, `""` on Windows | Editor for `e`, `E`, `c` and `o`, e.g. `nvim` or `code`, see [Editor](#editor). Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi (or notepad on Windows). |
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
+| `confirm` | `true` | Ask before actions that stop or change containers: down, restart, force recreate, update all, removing old images, moving, and actions on a folder. `false` runs them right away. |
+| `after_edit` | `ask` | After an edit is saved and checked: `ask` whether to apply it with `up -d`, `apply` it right away, or only `check` it (apply later with `u`). |
 | `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). Pinned environments show even when it is off. |
 | `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
 | `version_check` | `true` | Once a day, look on GitHub for a newer lazycompose release and mention it in the header. `lazycompose -update` installs it. Development builds never look. |
@@ -59,6 +61,11 @@ editor: nvim
 
 # Scroll and click with the mouse.
 mouse: true
+
+# Restart and down without asking first, and apply edits as soon as they
+# are saved.
+confirm: false
+after_edit: apply
 
 # Most used environments at the top of the list.
 quick_access: true
@@ -142,18 +149,24 @@ Docker does not have to be installed here.
 
 - **Logging in.** Next to other roots, a remote root starts closed and its
   host is not contacted until you open it in the list, see
-  [Groups](Usage#groups). As the only root, it connects at the start, before
-  the screen opens. lazycompose first tries without questions. If ssh needs
-  to ask something, like your key's passphrase, a password, or whether to
-  trust a host key it has not seen, the screen steps aside and ssh asks in
-  the terminal; lazycompose never sees what you type. That login stays open
-  for everything after it, so you are asked once per start.
+  [Groups](Usage#groups). As the only root, it connects right at the start.
+  lazycompose first tries without questions. If ssh needs to ask something,
+  like your key's passphrase, a password, or whether to trust a host key it
+  has not seen, lazycompose asks in a popup, the way lazygit does: ssh runs
+  lazycompose as its `SSH_ASKPASS` program, which passes the question to the
+  open screen over a socket only you can reach, and your answer goes
+  straight back to ssh. A passphrase or password is typed hidden and never
+  stored or logged. `esc` cancels the login. That login stays open for
+  everything after it, so you are asked once per start.
   A key in ssh-agent needs no questions at all. A host key that changed is
   never accepted this way; ssh's error says what to do. On Windows, whose
   ssh cannot keep the login open, add the key to ssh-agent with `ssh-add`.
 - **One connection.** All commands to a host share one ssh connection, kept
   for a minute after lazycompose exits, so status updates stay quick. Windows'
-  ssh cannot share connections; it works there, just slower.
+  ssh cannot share connections; it works there, just slower. lazycompose
+  keeps to about 8 sessions on it at once; the server's `MaxSessions` in
+  `sshd_config` (10 by default) must allow that, or lazycompose says the
+  server refused a session.
 - **Offline hosts.** A host that does not answer keeps its last known state
   and shows its error once at the bottom; the rest keeps working, and it is
   picked up again when it answers.
@@ -227,6 +240,15 @@ editor: vim
 # Scroll and click with the mouse. While it is on, hold shift to select
 # text in most terminals.
 mouse: true
+
+# Ask before actions that stop or change containers: down, restart, force
+# recreate, update all, removing old images, moving, and actions on a
+# folder. false runs them right away.
+confirm: true
+
+# After an edit is saved and checked: ask whether to apply it with up -d
+# (ask), apply it right away (apply), or only check it (check).
+after_edit: ask
 
 # Show up to 5 environments you use most, by how often and how recently, at
 # the top of the list. Running an action on an environment counts as a use.
