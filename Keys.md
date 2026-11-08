@@ -26,6 +26,7 @@ search the keys you have set, with the exact command each one runs.
 | `z` | Zoom the focused pane to full screen, or back; `esc` also goes back | `zoom` |
 | `v` | Show the compose file in the log pane instead of the logs, or the logs again, see [Usage](Usage#compose-file) | `compose_view` |
 | `l` | Fetch the logs again | `logs` |
+| `o` | Open what the log pane shows in your editor, to search or copy from it, see [Usage](Usage#logs-and-command-output) | `open_logs` |
 | `x` | Open a shell in the selected service (bash if it has it, otherwise sh) | `shell` |
 | `X` | Open your shell in the environment's folder, see [Shell integration](Shell-integration#shell-in-the-folder) | `folder_shell` |
 | `ctrl+r` | Refresh and rescan folders | `refresh` |
@@ -62,6 +63,10 @@ cancels, closes or clears (a filter, a search, a running update all), `enter` co
 input and `y` / `n` answer questions. While searching in the log pane `n` / `N`
 jump to the older / newer search match instead of creating an environment, `g` / `G` to the top / bottom, and page up / down
 scroll.
+
+In the environments list, `←` closes the group of the selected environment
+(and on a closed group, its root), and `→`, `enter` or `space` opens a closed
+group, see [Usage](Usage#groups).
 
 ## Mouse
 

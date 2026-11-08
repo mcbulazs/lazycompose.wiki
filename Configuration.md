@@ -26,9 +26,9 @@ theme: terminal
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `roots` | your home folder | Folders to scan for compose files. `~` is your home folder. |
+| `roots` | your home folder | Folders to scan for compose files. `~` is your home folder. A root like `ssh://server/srv/stacks` is on another machine, see [Remote roots](#remote-roots). |
 | `max_depth` | `0` | How many folders deep to look under each root. `0` means no limit. |
-| `editor` | `vim`, `""` on Windows | Editor for `e`, `E` and `c`, e.g. `nvim` or `code --wait`. Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi (or notepad on Windows). |
+| `editor` | `vim`, `""` on Windows | Editor for `e`, `E`, `c` and `o`, e.g. `nvim` or `code`, see [Editor](#editor). Set it to `""` to use `$VISUAL`, then `$EDITOR`, then nvim or vi (or notepad on Windows). |
 | `mouse` | `true` | Scroll and click with the mouse. Hold shift to select text while it is on. |
 | `quick_access` | `true` | Show the 5 environments you use most at the top of the list, see [Usage](Usage#quick-access). Pinned environments show even when it is off. |
 | `update_check` | `6h` | How often to look for newer images in the registries, like `6h` or `30m`. `0` turns it off. See [Usage](Usage#image-updates). |
@@ -91,18 +91,24 @@ colors:
 keys:
   recreate: F          # force recreate on F instead of R
   quit: [q, ctrl+d]    # two keys for quit
-  folder_shell: o      # shell in folder on o instead of X
+  folder_shell: T      # shell in folder on T instead of X
   refresh: []          # no refresh key
 ```
 
 ## Editor
 
-The editor can include arguments. Graphical editors need a flag that waits
-until the file is closed, otherwise lazycompose sees no change:
+The editor can include arguments, and any editor works:
 
 ```yaml
-editor: "code --wait"
+editor: code
 ```
+
+lazycompose watches the file while you edit it, so every save is checked and
+offered to apply, see [Editing](Usage#editing). A terminal editor like vim
+ends the edit when you quit it. A graphical one like `code` returns at once
+and keeps the file in its window, which can stay open: the file is watched
+until you edit another one or quit lazycompose. `code --wait` works too; the
+edit then ends when you close the tab.
 
 ## Scanning
 
@@ -114,13 +120,72 @@ are always skipped.
 A large root with no depth limit can take a moment to scan; lazycompose opens
 right away and fills the list in when the scan is done.
 
+## Remote roots
+
+A root can be a folder on another machine, reached over ssh:
+
+```yaml
+roots:
+  - "~"
+  - ssh://bulazsserver/srv/stacks          # a Host from ~/.ssh/config
+  - ssh://me@192.168.0.100:2222/mnt/data   # user, address and port
+```
+
+The stacks there show up in the list under `host:folder`, next to the local
+ones, and work like them: `u` `d` `r` `R` `p` `s` `l` `U`, the services
+table, live status, the compose view `v`, `o`, editing with `e` / `E`, the
+shells `x` / `X`, and creating and moving with `n` / `m`. lazycompose runs
+your own
+`ssh`, so `~/.ssh/config`, your keys and ssh-agent are used as they are; the
+other machine needs Docker with the compose plugin. With only remote roots,
+Docker does not have to be installed here.
+
+- **Logging in.** Next to other roots, a remote root starts closed and its
+  host is not contacted until you open it in the list, see
+  [Groups](Usage#groups). As the only root, it connects at the start, before
+  the screen opens. lazycompose first tries without questions. If ssh needs
+  to ask something, like your key's passphrase, a password, or whether to
+  trust a host key it has not seen, the screen steps aside and ssh asks in
+  the terminal; lazycompose never sees what you type. That login stays open
+  for everything after it, so you are asked once per start.
+  A key in ssh-agent needs no questions at all. A host key that changed is
+  never accepted this way; ssh's error says what to do. On Windows, whose
+  ssh cannot keep the login open, add the key to ssh-agent with `ssh-add`.
+- **One connection.** All commands to a host share one ssh connection, kept
+  for a minute after lazycompose exits, so status updates stay quick. Windows'
+  ssh cannot share connections; it works there, just slower.
+- **Offline hosts.** A host that does not answer keeps its last known state
+  and shows its error once at the bottom; the rest keeps working, and it is
+  picked up again when it answers.
+- **Editing.** `e` and `E` open a copy of the file in your own editor, in a
+  folder on this machine only you can read. Each save is written back to the
+  server, into the file that is there so its owner and permissions stay, and
+  then checked and offered to apply as for a local file. If the file changed
+  on the server since you opened it, the save is not written and lazycompose
+  says where your version is. The copy is removed when the edit ends, or
+  when lazycompose quits; copies left by a crash are removed at the next
+  start. A `.env` made on the server this way is readable by its owner only.
+- **Shells.** `x` opens a shell in the container and `X` your login shell in
+  the stack's folder on the server, both over `ssh -t`; inside tmux, `X`
+  opens a new window.
+- **Creating and moving.** `n` and `m` work there too: type the folder as
+  `ssh://host/path`, as in the root. The checks are the same as for a local
+  folder, run on the server; a stack moves within its machine, not to
+  another one.
+- **Not on remote stacks:** `Q` quitting to the folder, since your shell
+  cannot change into a folder on another machine; `X` opens a shell there
+  instead. `P` cleans images on this machine only.
+
+The folder is an absolute path on that machine. The scan uses `find` there,
+with the same rules as for local roots.
+
 ## Flags
 
 Flags override the config:
 
 | Flag | Description |
 | --- | --- |
-| `-root DIR` | Folder to scan. Repeat or comma separate for several. |
+| `-root DIR` | Folder to scan, or a remote root like `ssh://server/srv`. Repeat or comma separate for several. |
 | `-max-depth N` | How many folders deep to look, `0` for no limit. |
 | `-theme NAME` | Colour theme. |
 | `-config FILE` | Use a different config file. |
@@ -146,14 +211,15 @@ lazycompose once.
 roots:
   - "~"
 #  - /srv/stacks
+#  - ssh://user@server/srv/stacks   # over ssh, see the wiki on remote roots
 
 # How many folders deep to look under each root. 0 means no limit.
 # Hidden folders, node_modules, vendor, testdata and the Go module cache are
 # always skipped, and folders inside an environment are not scanned.
 max_depth: 0
 
-# Editor for the e key. It can include arguments; graphical editors need a
-# flag that waits until the file is closed, like "code --wait".
+# Editor for the e key. It can include arguments. Graphical editors like
+# "code" can stay open: every save is checked and offered to apply.
 # Set it to "" to use $VISUAL, then $EDITOR, then nvim or vi (or notepad on
 # Windows, where it is "" to begin with).
 editor: vim
@@ -230,7 +296,7 @@ theme: terminal
 #   edit: e                   edit_env: E             edit_config: c
 #   new_env: n                move_env: m             pin: f
 #   up: u                    down: d                 stop_start: s
-#   restart: r                recreate: R
+#   restart: r                recreate: R             open_logs: o
 #   pull: p                   update_all: U           clean_images: P
 #   logs: l                   shell: x                folder_shell: X
 #   zoom: z                   compose_view: v         refresh: ctrl+r

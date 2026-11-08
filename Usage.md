@@ -1,7 +1,9 @@
 ## Environments
 
 Every folder with a `compose.yaml` (or `compose.yml`, `docker-compose.yaml`,
-`docker-compose.yml`) under one of the configured roots is an environment:
+`docker-compose.yml`) under one of the configured roots is an environment.
+Roots can also be on other machines, over ssh: see
+[Remote roots](Configuration#remote-roots).
 
 ```
 /srv/stacks
@@ -14,6 +16,29 @@ Every folder with a `compose.yaml` (or `compose.yml`, `docker-compose.yaml`,
 Environments are grouped by their parent folder. The status dot shows
 `●` all services running, `◐` some running, `○` down, followed by the number of
 running services out of the total.
+
+## Groups
+
+With more than one root, each root is a heading, in the order of `roots` in
+the config, with its folder groups under it. Root and folder headings can be
+closed:
+
+- `←` on an environment closes its group, and the cursor stays on the
+  heading. `←` on a closed group closes the root it is in.
+- `→`, `enter` or `space` on a closed heading opens it; a click on any
+  heading opens or closes it.
+- A closed heading shows the running and total services of what is in it,
+  red when something there has a problem, and `↑` when an image update is
+  waiting.
+
+Moving with `j` / `k` passes over open headings and stops on closed ones.
+The filter `/` and problems only `!` look into closed groups too. lazycompose
+remembers which headings you closed.
+
+A [remote root](Configuration#remote-roots) starts closed, and its host is
+not contacted until you open it: then lazycompose connects, asks for your
+key's passphrase if ssh needs it, and scans it. Until then its environments
+in quick access show dim; `enter` on one connects too.
 
 ## Quick access
 
@@ -93,14 +118,30 @@ output first.
 In the log pane, `/` searches. `n` and `N` jump to the older and newer match,
 `esc` clears the search, and `g` / `G` jump to the top / bottom.
 
+`o` opens what the log pane shows in your [editor](Configuration), as plain
+text without colours, so you can search it there or select and copy lines;
+the mouse in lazycompose selects panes and rows, not text. You get the same
+lines as the pane: the last 200 when the logs were fetched, plus every line
+since. The text goes to a temporary file only you can read. It is removed
+when the editor exits, or, for a graphical editor whose window keeps it
+open, when lazycompose quits.
+
 ## Editing
 
 `e` opens the compose file and `E` the `.env` file next to it in your editor
-(see `editor` in the [configuration](Configuration)). When you close the
-editor and the file changed, lazycompose runs `docker compose config -q`. If
-the file is valid it asks whether to apply the changes with `up -d`: `y`, or
-the `up` key (`u`), applies them, `n` leaves them for later. If not, the error
-is shown in the log pane.
+(see `editor` in the [configuration](Configuration#editor)). Every time you
+save, lazycompose runs `docker compose config -q`. If the file is valid it
+asks whether to apply the changes with `up -d`: `y`, or the `up` key (`u`),
+applies them, `n` leaves them for later. If not, the error is shown in the
+log pane.
+
+A graphical editor like VS Code can stay open: keep editing and saving, and
+each save is checked again. The file is watched until you edit another one
+or quit lazycompose. With a terminal editor like vim, the file is checked
+when you quit the editor.
+
+On a [remote root](Configuration#remote-roots) the same works through a
+copy of the file that is written back to the server on each save.
 
 ## Creating and moving environments
 
@@ -131,6 +172,10 @@ Both refuse a folder that already exists, one outside the scanned roots
 scan skips (hidden folders, `node_modules` and so on) and one deeper than
 `max_depth`, since lazycompose would not find it again. The error shows in the
 box; `esc` cancels.
+
+On a [remote root](Configuration#remote-roots) the folder is written like
+the root, `ssh://host/path`, and the prompt starts with it. The same checks
+run on the server, and a stack moves within its machine only.
 
 ## Update all
 
