@@ -16,7 +16,7 @@ search the keys you have set, with the exact command each one runs.
 | `m` | Move or rename the selected environment (asks first if it has containers) | `move_env` |
 | `f` | Pin or unpin the selected environment, see [Usage](Usage#quick-access) | `pin` |
 | `u` | `docker compose up -d` | `up` |
-| `d` | `docker compose down` (asks first) | `down` |
+| `d` | `docker compose down` (asks first); on a service, stops and removes only its containers | `down` |
 | `s` | Stop the selected service, or start it if it is not running | `stop_start` |
 | `r` | `docker compose restart` | `restart` |
 | `R` | `docker compose up -d --force-recreate` (asks first) | `recreate` |
@@ -35,8 +35,10 @@ search the keys you have set, with the exact command each one runs.
 | `q` | Quit | `quit` |
 | `Q` | Quit and leave your shell in the selected folder, see [Shell integration](Shell-integration#change-directory-on-quit) | `quit_to_folder` |
 
-`u`, `r`, `R`, `p` and `l` act on the whole environment, or on the selected
-service when the services pane is focused.
+`u`, `d`, `r`, `R`, `p` and `l` act on the whole environment, or on the
+selected service when the services pane is focused. For a service, `d` runs
+`docker compose rm --stop --force SERVICE`, which removes what `down` would
+for that service and leaves the rest running.
 
 ## Keys window and action menu
 

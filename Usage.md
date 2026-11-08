@@ -81,8 +81,8 @@ selected environment only. On a narrow terminal the less important columns
 are hidden.
 
 Most actions work on the whole environment, or on the selected service when
-the services pane is focused: `u` up, `r` restart, `R` force recreate, `p`
-pull and `l` logs.
+the services pane is focused: `u` up, `d` down (stop and remove its
+containers), `r` restart, `R` force recreate, `p` pull and `l` logs.
 
 ## Zoom
 
