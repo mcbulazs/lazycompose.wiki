@@ -144,9 +144,8 @@ edit is applied right away, and with `after_edit: check` it is only checked.
 
 Questions like this one, and those before down, restart and the other
 actions that stop or change containers, show in a box in the middle of the
-screen. `y` or a click on yes answers, `n`, `esc` or a click on no cancels;
-the yes button also names a key that answers yes, like `u` here or `r`
-again for a restart. `confirm: false` in the config runs those actions
+screen. Yes is the default, as in a shell's `[Y/n]`: `enter`, `y` or a
+click on yes answers, `n`, `esc` or a click on no cancels. `confirm: false` in the config runs those actions
 without asking.
 
 A graphical editor like VS Code can stay open: keep editing and saving, and

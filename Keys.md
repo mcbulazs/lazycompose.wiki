@@ -18,7 +18,7 @@ search the keys you have set, with the exact command each one runs.
 | `u` | `docker compose up -d` | `up` |
 | `d` | `docker compose down` (asks first); on a service, stops and removes only its containers | `down` |
 | `s` | Stop the selected service, or start it if it is not running | `stop_start` |
-| `r` | `docker compose restart` (asks first; `r` again restarts) | `restart` |
+| `r` | `docker compose restart` (asks first) | `restart` |
 | `R` | `docker compose up -d --force-recreate` (asks first) | `recreate` |
 | `p` | `docker compose pull` | `pull` |
 | `U` | Update all running environments: `pull`, then `up -d`, one at a time (asks first) | `update_all` |
@@ -62,7 +62,7 @@ right now, like a shell for a service that is not running.
 
 These keep their meaning and cannot be rebound: `ctrl+c` always quits, `esc`
 cancels, closes or clears (a filter, a search, a running update all), `enter` confirms
-input and `y` / `n` answer questions. While searching in the log pane `n` / `N`
+input, and `y` or `enter` / `n` answer questions. While searching in the log pane `n` / `N`
 jump to the older / newer search match instead of creating an environment, `g` / `G` to the top / bottom, and page up / down
 scroll.
 
@@ -81,7 +81,7 @@ Everything can be done with the mouse:
   clicked.
 - In the keys window and the action menu, the wheel moves, a click selects
   an entry and a second click runs it. A click outside closes the window.
-- A question shows `y yes` and `n no` buttons to click.
+- A question shows `Y yes` and `n no` buttons to click.
 - A click outside the folder box of `n` and `m` cancels it.
 
 Turn it off with `mouse: false` in the config.
