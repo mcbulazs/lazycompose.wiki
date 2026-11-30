@@ -22,7 +22,15 @@ with `sudo` if needed. Options go after `sh -s --`:
 | `-b DIR` | Install into `DIR`, like `~/.local/bin` |
 | `-v VERSION` | Install a given release, like `v0.4.0` |
 
-It works with curl or wget, and with busybox (Alpine). On Windows, download
+It works with curl or wget, and with busybox (Alpine).
+
+Or with Homebrew, on macOS or Linux (update it with `brew upgrade lazycompose`):
+
+```sh
+brew install mcbulazs/tap/lazycompose
+```
+
+On Windows, download
 `lazycompose_windows_amd64.zip` (or `arm64`) from the
 [latest release](https://github.com/mcbulazs/lazycompose/releases/latest) and
 put `lazycompose.exe` in a folder in your `PATH`. Without the script on Linux
