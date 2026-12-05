@@ -30,8 +30,8 @@ closed one hides everything below it:
 - `←` closes: on an environment its group, on a heading that heading, and on
   a closed group the root it is in. `→` opens a closed heading.
 - A closed heading shows the running and total services of what is in it,
-  red when something there has a problem, and `↑` when an image update is
-  waiting.
+  red when something there has a problem, `↑` when an image update is
+  waiting and `↻` when one is pulled but not running yet.
 - On a heading, `u` `d` `r` `R` `p` run on every stack under it, one after
   the other, after asking: `u` and `p` on all of them, `d`, `r` and `R` on
   those that have containers. `U` updates the running ones under it, like
@@ -220,9 +220,10 @@ and then every `update_check` (6 hours by default).
 
 Only the image digest is fetched, with a HEAD request, which does not count
 against Docker Hub's pull limit. Images from private registries and images
-you built yourself are skipped. After a pull the marker stays until the
-container is recreated with `u`, since it still runs the old image; `U`
-does both.
+you built yourself are skipped. After a pull the `↑` turns into `↻`: the new
+image is there, but the container still runs the old one until it is
+recreated with `u`. `U` does both. The header counts these as "to
+recreate".
 
 Set `update_check: 0` to turn it off.
 
